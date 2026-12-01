@@ -1,0 +1,160 @@
+{
+ "sample": "fleurs_mr",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:18:08Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 5.26,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.013
+  },
+  {
+   "stage": "diarization",
+   "start": 0.013,
+   "end": 1.27
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 1.27,
+   "end": 1.523
+  },
+  {
+   "stage": "attribution",
+   "start": 1.523,
+   "end": 1.524
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 38.28,
+  "input_duration": 38.28,
+  "truncated": false,
+  "indicconformer_lang": "mr",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "mr": 50,
+   "ne": 18,
+   "sa": 13,
+   "kok": 12
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 3,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.8,
+    "end": 8.62,
+    "text": "पोलीस अधीक्षक चंद्रशेखर सोळंकी यांनी सांगितले की आरोपी चेहरा झाकून घेऊन कोर्टात हजर झाला"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 11.33,
+    "end": 14.52,
+    "text": "बाळासाठी दत्तक घेण्याची योजना ब"
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 18.59,
+    "end": 26.73,
+    "text": "स्प्रिंग बॉक्ससाठी पाने पा सामान्यांच्या पराभवाची मालिका समाप्त केली"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 28.4,
+    "end": 37.01,
+    "text": "ह हा अखेरचा निरोप असणार आहे हे एक भाग संपवणे आणि दुसरा नवीन एक उघडणे आहे"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 1.2,
+    "end": 8.25
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 10.97,
+    "end": 16.55
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 19.17,
+    "end": 26.76
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 29.51,
+    "end": 31.92
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 31.96,
+    "end": 34.46
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 34.78,
+    "end": 36.97
+   }
+  ],
+  "stats": {
+   "n_words": 44,
+   "n_orphan": 3,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 1.26,
+   "indicconformer": 0.25,
+   "attribution": 0.0,
+   "total": 1.52
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:18:08Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.013
+    },
+    {
+     "stage": "diarization",
+     "start": 0.013,
+     "end": 1.27
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 1.27,
+     "end": 1.523
+    },
+    {
+     "stage": "attribution",
+     "start": 1.523,
+     "end": 1.524
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_mr"
+ }
+}

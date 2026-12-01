@@ -1,0 +1,159 @@
+{
+ "sample": "fleurs_ta_3spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:47Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.72,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.01
+  },
+  {
+   "stage": "diarization",
+   "start": 0.01,
+   "end": 0.836
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.836,
+   "end": 0.984
+  },
+  {
+   "stage": "attribution",
+   "start": 0.984,
+   "end": 0.984
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 27.02,
+  "input_duration": 27.02,
+  "truncated": false,
+  "indicconformer_lang": "ta",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ta": 91,
+   "ml": 25,
+   "kn": 13,
+   "te": 10
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 3,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.08,
+    "end": 7.12,
+    "text": "லக்காச்சிங் பஜனையை வழங்கினார் பாடகர் ராஜு கண்டல்வாலும் அவருடன் வந்திருந்தார்"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 7.67,
+    "end": 15.91,
+    "text": "இதன் விளைவாக இரண்டு மீன் வகைகள் அழிந்துவிட்டன மேலும் அஹம்பேக்சப் உட்பட மற்ற இரண்டு அழியும் நிலையில் உள்ளன"
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 16.63,
+    "end": 26.14,
+    "text": "அந்த பாலம் செப்டம்பர் இரண்டாயிரத்தி பதினேழில் பிரேசீலிய சுங்கத்துறை சோதனைச் சாவடிகள் தயாரானதும் முழுவதுமாக செயல்பட திட்டமிடப்பட்டுள்ளது"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.54,
+    "end": 3.41
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 4.33,
+    "end": 6.56
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 7.98,
+    "end": 11.88
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 12.1,
+    "end": 15.74
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 17.16,
+    "end": 22.02
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 22.41,
+    "end": 24.43
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 24.72,
+    "end": 25.85
+   }
+  ],
+  "stats": {
+   "n_words": 35,
+   "n_orphan": 1,
+   "n_overlap_words": 0,
+   "n_boundary_words": 1
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.83,
+   "indicconformer": 0.15,
+   "attribution": 0.0,
+   "total": 0.98
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:47Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.01
+    },
+    {
+     "stage": "diarization",
+     "start": 0.01,
+     "end": 0.836
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.836,
+     "end": 0.984
+    },
+    {
+     "stage": "attribution",
+     "start": 0.984,
+     "end": 0.984
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_ta_3spk"
+ }
+}

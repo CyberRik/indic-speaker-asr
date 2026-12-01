@@ -1,128 +1,218 @@
-"""Build a static (no-Python) replay page from replay/*.json.
+"""Build the static replay page from replay/*.trace.json.
 
     python space/build_static.py      # writes space/static/index.html + README.md
 
 Hugging Face serves Static Spaces for free, while a Gradio Space on cpu-basic
-needs a PRO plan. This page shows the same recorded outputs as DEMO_MODE=replay,
-with the same audio, so the demo can outlive the GPU credits at no cost.
-`deploy.py --mode static` publishes it to the Space.
+needs a PRO plan. This page has the live Space's layout and markup (ui_render.py)
+and, when Run is pressed, replays a recorded run of the live GPU Space at its
+recorded speed: each stage starts and ends when it did on the GPU, and its output
+appears when that stage finished. Every replay is labelled as one; nothing on the
+page claims to be live. `deploy.py --mode static` publishes it to the Space.
 """
-import html
 import json
 import re
-import shutil
+import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import ui_render as ui  # noqa: E402
+
 OUT = HERE / "static"
-COLORS = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777"]
-NAMES = {"hi": "Hindi", "mr": "Marathi", "bn": "Bengali", "gu": "Gujarati", "kn": "Kannada",
-         "ml": "Malayalam", "or": "Odia", "pa": "Punjabi", "ta": "Tamil", "te": "Telugu"}
 
 samples = json.loads((HERE / "samples" / "samples.json").read_text(encoding="utf-8"))
-app_src = (HERE / "app.py").read_text(encoding="utf-8")
-about_md = re.search(r'ABOUT = """(.*?)"""', app_src, re.S).group(1)
+traces = {sid: json.loads(p.read_text(encoding="utf-8"))
+          for sid in samples if (p := HERE / "replay" / f"{sid}.trace.json").exists()}
+name = {sid: ui.LANG_NAME.get(samples[sid]["lang"], samples[sid]["lang"]) for sid in traces}
+order = sorted(traces, key=lambda s: (s != "fleurs_ta", name[s], -samples[s].get("n_readers", 4)))
+
+STAGE_TEXT = {
+    "load": "Decoding audio",
+    "diarization": "Diarization - pyannote 3.1",
+    "asr_indicconformer": "ASR - IndicConformer-600M",
+    "asr_whisper_fallback": "Language outside the served set - Whisper large-v3 fallback",
+    "attribution": "Assigning words to speakers",
+}
 
 
-def md_to_html(md: str) -> str:
-    """Just enough Markdown for the ABOUT block: headings, lists, tables, bold, links."""
-    out, table = [], []
-
-    def inline(s):
-        s = html.escape(s, quote=False)
-        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-        s = re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
-        s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
-        return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
-
-    para = []
-    for line in md.strip().splitlines() + [""]:
-        if line.startswith("|"):
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            if not all(set(c) <= set("-: ") for c in cells):
-                table.append(cells)
-            continue
-        if table:
-            head, *body = table
-            out.append("<table><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr>"
-                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>"
-                                 for r in body) + "</table>")
-            table = []
-        if not line.strip() or line.startswith("#") or re.match(r"\d+\. ", line):
-            if para:
-                out.append("<p>" + inline(" ".join(para)) + "</p>")
-                para = []
-        if line.startswith("### "):
-            out.append(f"<h3>{inline(line[4:])}</h3>")
-        elif re.match(r"\d+\. ", line):
-            out.append(f"<p class=step>{inline(line)}</p>")
-        elif line.strip():
-            if out and out[-1].startswith("<p class=step>") and line.startswith("   "):
-                out[-1] = out[-1][:-4] + " " + inline(line.strip()) + "</p>"
-            else:
-                para.append(line.strip())
-    return "\n".join(out)
+def when(utc: str) -> str:
+    return time.strftime("%b %Y", time.strptime(utc, "%Y-%m-%dT%H:%M:%SZ"))
 
 
-def ts(sec):
-    m, s = divmod(max(sec, 0.0), 60)
-    return f"{int(m):02d}:{s:04.1f}"
+def hw(trace: dict) -> str:
+    g = (trace.get("hardware") or "GPU").replace("Tesla ", "")
+    return f"{g} GPU" if "GPU" not in g and g != "CPU" else g
 
 
-cards = []
-for sid, meta in samples.items():
-    p = HERE / "replay" / f"{sid}.json"
-    if not p.exists():
-        continue
-    res = json.loads(p.read_text(encoding="utf-8"))
-    spk = sorted({t["speaker"] for t in res["turns"]})
-    col = {s: COLORS[i % len(COLORS)] for i, s in enumerate(spk)}
-    turns = "".join(
-        f'<div class=turn style="border-color:{col[t["speaker"]]}"><div class=meta>'
-        f'<b style="color:{col[t["speaker"]]}">{html.escape(t["speaker"])}</b> '
-        f'{ts(t["start"])} - {ts(t["end"])}</div><div class=text>{html.escape(t["text"])}</div></div>'
-        for t in res["turns"])
-    src = ("Whisper large-v3 (language-ID fallback)" if res["asr_source"] == "whisper"
-           else f"IndicConformer-600M, {res['indicconformer_lang']} block")
-    tm = res.get("timing_sec", {})
-    ref = ", ".join(f"{t['start']:.1f}-{t['end']:.1f} s" for t in meta["turns"])
-    cards.append(f"""
-<section class=card>
- <h2>{NAMES.get(meta['lang'], meta['lang'])} <span class=dim>{meta['duration']:.0f} s, 4 readers</span></h2>
- <audio controls preload=none src="samples/{meta['file']}"></audio>
- <p class=dim>{res['n_speakers']} speakers found by pyannote 3.1 &middot; words from {src}
- &middot; {tm.get('total', 0):.1f} s on {res.get('device', '?')}<br>Constructed turn boundaries: {ref}</p>
- {turns}
-</section>""")
+data = {}
+for sid in order:
+    tr, meta = traces[sid], samples[sid]
+    res = tr["output"]
+    data[sid] = {
+        "label": ui.sample_label(meta),
+        "audio": f"samples/{meta['file']}",
+        "when": when(tr["recorded_utc"]),
+        "hw": hw(tr),
+        "stages": [dict(s, text=STAGE_TEXT.get(s["stage"], s["stage"])) for s in tr["stages"]],
+        "summary": ui.summary_html(res, "recorded", name[sid]),
+        "timeline": ui.timeline_html(res, meta["turns"]),
+        "transcript": ui.transcript_html(res),
+    }
+
+options = "".join(f'<option value="{sid}">{ui.esc(data[sid]["label"])}</option>' for sid in order)
+first = order[0]
+# "</" inside a <script> could close it early; "<\/" is the same string to JavaScript.
+data_js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 page = f"""<!doctype html>
-<html lang=en><head><meta charset=utf-8>
-<meta name=viewport content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indic Speaker ASR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root {{ --bg:#ffffff; --fg:#1f2937; --dim:#6b7280; --card:#f9fafb; --line:#e5e7eb; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --bg:#0f1115; --fg:#e5e7eb; --dim:#9ca3af; --card:#171a21; --line:#2a2f3a; }} }}
-body {{ background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; margin:0; }}
-main {{ max-width:880px; margin:0 auto; padding:24px 16px; }}
-.dim {{ color:var(--dim); font-size:.9em; font-weight:normal; }}
-.card {{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:18px 0; }}
-.card h2 {{ margin:0 0 8px; font-size:1.2em; }}
-audio {{ width:100%; }}
-.turn {{ border-left:4px solid; padding-left:10px; margin:10px 0; }}
-.meta {{ font-size:.85em; color:var(--dim); }}
-.text {{ font-size:1.1em; }}
-table {{ border-collapse:collapse; font-size:.9em; display:block; overflow-x:auto; }}
-td, th {{ border:1px solid var(--line); padding:4px 8px; }}
-a {{ color:#2563eb; }}
-</style></head><body><main>
-<h1>Indic speaker-attributed ASR</h1>
-<p><b>Who said what, in multi-speaker Indic audio.</b> These outputs were produced by the live GPU
-version of this demo (pyannote 3.1 + IndicConformer-600M with a Whisper large-v3 language-ID
-fallback) on the bundled samples and saved verbatim. The live models are not running now; the
-code is at <a href="https://github.com/CyberRik/indic-speaker-asr">github.com/CyberRik/indic-speaker-asr</a>.</p>
-{''.join(cards)}
-<section>{md_to_html(about_md)}</section>
-</main></body></html>
+:root {{ --body-text-color:#1f2937; --body-text-color-subdued:#6b7280; --border-color-primary:#e5e7eb;
+  --background-fill-secondary:#f3f4f6; --bg:#ffffff; --card:#f9fafb; --accent:#4f46e5;
+  --font:Inter, system-ui, sans-serif; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --body-text-color:#e5e7eb; --body-text-color-subdued:#9ca3af;
+  --border-color-primary:#2a2f3a; --background-fill-secondary:#1c212b; --bg:#0b0f19; --card:#111827;
+  --accent:#6366f1; }} }}
+* {{ box-sizing:border-box; }}
+body {{ background:var(--bg); color:var(--body-text-color); font:16px/1.5 var(--font); margin:0; }}
+main {{ max-width:1180px; margin:0 auto; padding:16px 16px 40px; }}
+.banner {{ position:sticky; top:0; z-index:5; background:var(--accent); color:#fff; text-align:center;
+  font-size:.85em; font-weight:600; padding:6px 12px; letter-spacing:.01em; }}
+.banner a {{ color:#fff; }}
+.card {{ background:var(--card); border:1px solid var(--border-color-primary); border-radius:12px;
+  padding:16px; min-width:0; }}
+.cols {{ display:grid; grid-template-columns:4fr 6fr; gap:16px; margin:14px 0; }}
+.grid2 {{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }}
+@media (max-width:820px) {{ .cols, .grid2 {{ grid-template-columns:1fr; }} }}
+label.f {{ display:block; font-size:.85em; font-weight:600; margin:0 0 4px; }}
+select, .fake {{ width:100%; font:inherit; padding:8px 10px; border-radius:8px;
+  border:1px solid var(--border-color-primary); background:var(--bg); color:var(--body-text-color); }}
+.fake {{ opacity:.6; }}
+.row2 {{ display:grid; grid-template-columns:3fr 2fr; gap:10px; margin:12px 0; }}
+audio {{ width:100%; margin:12px 0 4px; }}
+.off {{ font-size:.85em; color:var(--body-text-color-subdued); border:1px dashed var(--border-color-primary);
+  border-radius:8px; padding:8px 10px; }}
+button.run {{ width:100%; font:inherit; font-weight:600; padding:10px; border:0; border-radius:8px;
+  background:var(--accent); color:#fff; cursor:pointer; }}
+button.run:disabled {{ opacity:.6; cursor:default; }}
+.steps {{ list-style:none; padding:0; margin:10px 0 0; font-size:.88em; }}
+.steps li {{ display:flex; gap:8px; align-items:center; padding:2px 0; color:var(--body-text-color-subdued); }}
+.steps li .ic {{ width:16px; text-align:center; }}
+.steps li.now {{ color:var(--body-text-color); font-weight:600; }}
+.steps li.done {{ color:var(--body-text-color); }}
+.steps li .d {{ margin-left:auto; font-variant-numeric:tabular-nums; }}
+.spin {{ display:inline-block; width:10px; height:10px; border:2px solid var(--accent);
+  border-right-color:transparent; border-radius:50%; animation:sp .7s linear infinite; }}
+@keyframes sp {{ to {{ transform:rotate(360deg); }} }}
+.fade {{ animation:fd .35s ease-out; }}
+@keyframes fd {{ from {{ opacity:0; transform:translateY(4px); }} }}
+.grow .isa-bar {{ transform-origin:left; animation:gr .45s ease-out; }}
+@keyframes gr {{ from {{ transform:scaleX(0); }} }}
+.ph {{ color:var(--body-text-color-subdued); font-style:italic; padding:6px 0; }}
+a {{ color:var(--accent); }}
+{ui.CSS}
+</style></head><body>
+<div class="banner" id="banner">Replaying a recorded run - live inference is off on this page</div>
+<main>
+{ui.hero_html()}
+<div id="status"></div>
+<div class="cols">
+ <div class="card">
+  <label class="f" for="pick">{len(order)} samples - recorded runs of the live GPU Space</label>
+  <select id="pick">{options}</select>
+  <audio id="audio" controls preload="none"></audio>
+  <div class="off">Upload and microphone are off: live inference is not running here. Run the
+   pipeline yourself from <a href="{ui.REPO_URL}" target="_blank">GitHub</a>.</div>
+  <div class="row2">
+   <div><label class="f">Language</label><div class="fake">Auto-detect</div></div>
+   <div><label class="f">Speakers (0 = auto)</label><div class="fake">0</div></div>
+  </div>
+  <button class="run" id="run">Run - replay the recorded run</button>
+  <ul class="steps" id="steps"></ul>
+ </div>
+ <div class="card">
+  <div id="summary"></div><div id="timeline"></div><div id="transcript"></div>
+  {ui.LIMITS_HTML}
+ </div>
+</div>
+<div class="grid2"><div class="card">{ui.results_html()}</div><div class="card">{ui.HOW_HTML}</div></div>
+</main>
+<script>
+var DATA = {data_js};
+var $ = function (id) {{ return document.getElementById(id); }};
+var timers = [], ticker = null, cur = null;
+
+function pill(state, text) {{
+  $('status').innerHTML = '<div class="isa-wrap"><span class="isa-pill isa-' + state +
+    '"><span class="isa-dot"></span>' + text + '</span></div>';
+}}
+function stop() {{
+  timers.forEach(clearTimeout); timers = [];
+  if (ticker) {{ clearInterval(ticker); ticker = null; }}
+  $('run').disabled = false;
+}}
+function steps(d, upto, now) {{
+  $('steps').innerHTML = d.stages.map(function (s, i) {{
+    var cls = i < upto ? 'done' : (i === upto && now ? 'now' : '');
+    var ic = i < upto ? '&#10003;' : (i === upto && now ? '<span class="spin"></span>' : '&middot;');
+    return '<li class="' + cls + '"><span class="ic">' + ic + '</span>' + s.text +
+      '<span class="d">' + (s.end - s.start).toFixed(2) + ' s</span></li>';
+  }}).join('');
+}}
+function label(d) {{
+  $('banner').textContent = 'Replaying a recorded run \\u00b7 ' + d.hw + ' \\u00b7 ' + d.when +
+    ' - live inference is off on this page';
+}}
+function show(sid) {{
+  stop(); cur = sid; var d = DATA[sid];
+  label(d);
+  $('audio').src = d.audio;
+  $('summary').innerHTML = d.summary;
+  $('timeline').innerHTML = d.timeline;
+  $('transcript').innerHTML = d.transcript;
+  steps(d, d.stages.length, false);
+  pill('replay', 'Showing a recorded run. Press Run to replay it at its recorded speed.');
+}}
+function run() {{
+  var d = DATA[cur]; stop(); label(d);
+  $('run').disabled = true;
+  $('summary').innerHTML = '<div class="ph">Replaying the recorded run...</div>';
+  $('timeline').innerHTML = ''; $('transcript').innerHTML = '';
+  var t0 = performance.now();
+  ticker = setInterval(function () {{
+    pill('warm', 'Replaying recorded run: ' + ((performance.now() - t0) / 1000).toFixed(2) + ' s');
+  }}, 50);
+  d.stages.forEach(function (s, i) {{
+    timers.push(setTimeout(function () {{ steps(d, i, true); }}, s.start * 1000));
+    timers.push(setTimeout(function () {{
+      steps(d, i + 1, true);
+      if (s.stage === 'diarization') {{
+        $('timeline').innerHTML = d.timeline;
+        $('timeline').firstChild.classList.add('grow');
+      }}
+    }}, s.end * 1000));
+  }});
+  var end = d.stages.length ? d.stages[d.stages.length - 1].end : 0;
+  timers.push(setTimeout(function () {{
+    stop();
+    $('timeline').innerHTML = d.timeline;
+    $('transcript').innerHTML = d.transcript; $('transcript').firstChild.classList.add('fade');
+    $('summary').innerHTML = d.summary; $('summary').firstChild.classList.add('fade');
+    steps(d, d.stages.length, false);
+    pill('ready', 'Replay finished in ' + end.toFixed(2) + ' s, as recorded on the GPU. Run it again any time.');
+  }}, end * 1000 + 30));
+}}
+$('pick').addEventListener('change', function () {{ show(this.value); }});
+$('run').addEventListener('click', run);
+show({json.dumps(first)});
+if (/[?&]run=1/.test(location.search)) run();
+</script>
+</body></html>
 """
 
 OUT.mkdir(exist_ok=True)
@@ -130,6 +220,7 @@ OUT.mkdir(exist_ok=True)
 readme = (HERE / "README.md").read_text(encoding="utf-8")
 readme = re.sub(r"sdk: gradio\n", "sdk: static\n", readme)
 readme = re.sub(r"(sdk_version|python_version|app_file|suggested_hardware):.*\n", "", readme)
+readme = re.sub(r"preload_from_hub:\n(  - .*\n)+", "", readme)
 (OUT / "README.md").write_text(readme.replace("---\n\n", "app_file: index.html\n---\n\n", 1),
                                encoding="utf-8")
-print(f"wrote {OUT / 'index.html'} with {len(cards)} samples")
+print(f"wrote {OUT / 'index.html'} with {len(order)} recorded runs")

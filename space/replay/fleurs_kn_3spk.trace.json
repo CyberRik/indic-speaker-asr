@@ -1,0 +1,144 @@
+{
+ "sample": "fleurs_kn_3spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:06Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.11,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.01
+  },
+  {
+   "stage": "diarization",
+   "start": 0.01,
+   "end": 0.85
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.85,
+   "end": 0.997
+  },
+  {
+   "stage": "attribution",
+   "start": 0.997,
+   "end": 0.997
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 27.04,
+  "input_duration": 27.04,
+  "truncated": false,
+  "indicconformer_lang": "kn",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "kn": 79,
+   "te": 15,
+   "ml": 14,
+   "sd": 12
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 2,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.08,
+    "end": 6.78,
+    "text": "ಮನೆಗೆ ಹಿಂದಿರುವ ಪ್ರಯಾಣಿಕರಿಗೆ ತಾಳ್ಮೆ ಮತ್ತು ತಿಳುವಳಿಕೆ ಸಹ ಅಗತ್ಯ ಎಂದು ಜನರು ನಿರೀಕ್ಷಿಸದೆೇ ಇರಬಹುದು"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 8.06,
+    "end": 17.39,
+    "text": "ಈ ರೀತಿಯ ಕೆಸರು ಮರಳು ತೀರಗಳು ಹಾಗೂ ಕಡಲತೀರಗಳು ರಚನೆಗೆ ಅಗತ್ಯವಾಗಿದೆ ಅಲ್ಲದೆ ಇದು ಕಾಡು ಪ್ರಾಣಿಗಳ ಆವಾಸ ಸ್ಥಾನವೂ ಆಗಿದೆ"
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 18.35,
+    "end": 26.72,
+    "text": "ಇದನ್ನು ರಾಸಾಯನಿಕದ ಪಿಎಚ್ ಎಂದು ಕರೆಯಲಾಗುತ್ತದೆ ನೀವು ಕೆಂಪು ಎಲೆಕೋಸು ರಸವನ್ನು ಬಳಸಿಕೊಂಡು ಸೂಚಕವನ್ನು ಮಾಡಬಹುದು"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.03,
+    "end": 6.34
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 8.52,
+    "end": 17.34
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 19.4,
+    "end": 20.62
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 20.97,
+    "end": 26.64
+   }
+  ],
+  "stats": {
+   "n_words": 40,
+   "n_orphan": 3,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.84,
+   "indicconformer": 0.15,
+   "attribution": 0.0,
+   "total": 1.0
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:06Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.01
+    },
+    {
+     "stage": "diarization",
+     "start": 0.01,
+     "end": 0.85
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.85,
+     "end": 0.997
+    },
+    {
+     "stage": "attribution",
+     "start": 0.997,
+     "end": 0.997
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_kn_3spk"
+ }
+}

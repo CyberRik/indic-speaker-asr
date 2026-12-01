@@ -1,0 +1,155 @@
+{
+ "sample": "fleurs_ml_2spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:15Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.25,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.007
+  },
+  {
+   "stage": "diarization",
+   "start": 0.007,
+   "end": 0.533
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.533,
+   "end": 0.634
+  },
+  {
+   "stage": "attribution",
+   "start": 0.634,
+   "end": 0.634
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 19.3,
+  "input_duration": 19.3,
+  "truncated": false,
+  "indicconformer_lang": "ml",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ml": 75,
+   "te": 10,
+   "sa": 9,
+   "kn": 7
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 4,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.4,
+    "end": 4.15,
+    "text": "മനുഷ്യരെ ആശ്രയിച്ച് ജീവിക്കാൻ സജ്ജരായ പ്രാണികളായ"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 5.26,
+    "end": 12.28,
+    "text": "പെർമിറ്റുകളുടെ ഒരു നിശ്ചിതസംഖ്യ ആ ദിവസത്തിൽ നൽകാൻ മാറ്റിവെച്ചിട്ടുണ്ട് അതാദ്യം വരുന്നവർക്കായിരിക്കും ലഭിക്കുക"
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 13.16,
+    "end": 15.31,
+    "text": "ബെഡ്ബഗുകളുമായുള്ള പഴയ"
+   },
+   {
+    "speaker": "Speaker 4",
+    "start": 15.39,
+    "end": 18.66,
+    "text": "പരിചിതത്വത്തിൽ നിന്നാണ് ഈ പദം ഉരുത്തിരിഞ്ഞത്"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.91,
+    "end": 4.2
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 5.82,
+    "end": 12.01
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 13.63,
+    "end": 13.65
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 13.65,
+    "end": 15.98
+   },
+   {
+    "speaker": "Speaker 4",
+    "start": 15.98,
+    "end": 18.58
+   }
+  ],
+  "stats": {
+   "n_words": 22,
+   "n_orphan": 0,
+   "n_overlap_words": 0,
+   "n_boundary_words": 2
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.53,
+   "indicconformer": 0.1,
+   "attribution": 0.0,
+   "total": 0.63
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:15Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.007
+    },
+    {
+     "stage": "diarization",
+     "start": 0.007,
+     "end": 0.533
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.533,
+     "end": 0.634
+    },
+    {
+     "stage": "attribution",
+     "start": 0.634,
+     "end": 0.634
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_ml_2spk"
+ }
+}

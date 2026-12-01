@@ -1,0 +1,165 @@
+{
+ "sample": "fleurs_ml",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:10Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.96,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.013
+  },
+  {
+   "stage": "diarization",
+   "start": 0.013,
+   "end": 1.176
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 1.177,
+   "end": 1.41
+  },
+  {
+   "stage": "attribution",
+   "start": 1.41,
+   "end": 1.41
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 36.42,
+  "input_duration": 36.42,
+  "truncated": false,
+  "indicconformer_lang": "ml",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ml": 120,
+   "sa": 22,
+   "or": 20,
+   "ta": 15
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 2,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.24,
+    "end": 4.39,
+    "text": "ഒസാക്കയിൽ വെച്ച് ചൊവ്വാഴ്ചയാണ് അദ്ദേഹം മരണപ്പെട്ടത്"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 5.9,
+    "end": 14.68,
+    "text": "ഞാൻ ആളുകളോട് ആകെ പറയുന്നത് ഞങ്ങൾ നിങ്ങളോട് പെരുമാറുന്നത് പോലെ ഞങ്ങളോട് തിരിച്ചും പെരുമാറുക എന്നാണ്"
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 16.12,
+    "end": 25.53,
+    "text": "ഇത് സൂം ലെൻസുകളെ നിശ്ചിത ഫോക്കൽ ലെങ്ത്തുള്ള ലെൻസുകൾ ഉപയോഗിച്ച് എടുത്തതിനോട് താരതമ്യപ്പെടുത്താവുന്ന നിലവാരമുള്ള ചിത്രങ്ങളിൽ നിർമ്മിക്കാൻ അനുവദിക്കുന്നു"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 27.21,
+    "end": 35.31,
+    "text": "നിർദിഷ്ട വിഷത്തിനായുള്ള വിഷത്തിനായുള്ള നിർദ്ദിഷ്ട പ്രഥമ ശുശ്രൂഷ നിർദ്ദേശങ്ങൾക്കായി ലേബൽ പരിശോധിക്കുക"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.59,
+    "end": 4.05
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 6.16,
+    "end": 11.57
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 11.83,
+    "end": 14.66
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 17.16,
+    "end": 24.85
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 27.5,
+    "end": 29.75
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 30.07,
+    "end": 32.09
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 32.38,
+    "end": 35.22
+   }
+  ],
+  "stats": {
+   "n_words": 40,
+   "n_orphan": 2,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 1.16,
+   "indicconformer": 0.23,
+   "attribution": 0.0,
+   "total": 1.41
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:10Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.013
+    },
+    {
+     "stage": "diarization",
+     "start": 0.013,
+     "end": 1.176
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 1.177,
+     "end": 1.41
+    },
+    {
+     "stage": "attribution",
+     "start": 1.41,
+     "end": 1.41
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_ml"
+ }
+}

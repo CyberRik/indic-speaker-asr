@@ -27,7 +27,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--setup", action="store_true")
 ap.add_argument("--mode", choices=sorted(HARDWARE))
 ap.add_argument("--no-upload", action="store_true")
+ap.add_argument("--repo", default=REPO, help="Space to publish to (default: %(default)s)")
 args = ap.parse_args()
+REPO = args.repo
 
 token = os.environ["HF_TOKEN"]
 api = HfApi(token=token)

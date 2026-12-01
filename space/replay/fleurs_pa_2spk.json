@@ -1,0 +1,124 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 23.86,
+ "input_duration": 23.86,
+ "truncated": false,
+ "indicconformer_lang": "pa",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "pa": 37,
+  "ur": 28,
+  "sd": 19,
+  "hi": 16
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 2,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.32,
+   "end": 6.46,
+   "text": "ਫਿਰ ਕੁਝ ਸਾਲਾਂ ਬਾਅਦ ਸੋਲਾਂ ਸੌ ਉਨਤਾਲੀ ਵਿੱਚ ਇੱਕ ਅੰਗਰੇਜ਼ ਖਗੋਲ ਵਿਗਿਆਨੀ ਜਿਸਦਾ ਨਾਮ"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 7.34,
+   "end": 17.32,
+   "text": "ਸਿਖਰ ਅਖੀਰ ਉੱਤੇ ਬੀ ਐਂਡ ਬੀ ਮੁੱਖ ਤੌਰ 'ਤੇ ਦੋ ਮੁੱਖ ਚੀਜ਼ਾਂ ਉੱਤੇ ਬਰਾਬਰੀ ਕਰਦੇ ਹਨ ਬਿਸਤਰ ਅਤੇ ਸਵੇਰ ਦਾ ਖਾਣਾ"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 17.95,
+   "end": 23.54,
+   "text": "ਜਰੇਮੀਆ ਹੈਰੋਕਸ ਸੀ ਉਸਨੇ ਸ਼ੁੱਕਰ ਵਿੱਚ ਹਲਚਲ ਹੋਣ ਦਾ ਪਤਾ ਲਗਾਇਆ"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.64,
+   "end": 4.2
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 4.54,
+   "end": 6.29
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 7.59,
+   "end": 11.37
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 11.96,
+   "end": 17.11
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 18.39,
+   "end": 19.18
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 19.45,
+   "end": 19.98
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 20.43,
+   "end": 23.18
+  }
+ ],
+ "stats": {
+  "n_words": 46,
+  "n_orphan": 4,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.67,
+  "indicconformer": 0.12,
+  "attribution": 0.0,
+  "total": 0.8
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:19:34Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.009
+   },
+   {
+    "stage": "diarization",
+    "start": 0.009,
+    "end": 0.677
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.677,
+    "end": 0.798
+   },
+   {
+    "stage": "attribution",
+    "start": 0.798,
+    "end": 0.798
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_pa_2spk"
+}

@@ -1,0 +1,150 @@
+{
+ "sample": "fleurs_hi_3spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:18:28Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 10.48,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.008
+  },
+  {
+   "stage": "diarization",
+   "start": 0.008,
+   "end": 0.648
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.648,
+   "end": 0.765
+  },
+  {
+   "stage": "asr_whisper_fallback",
+   "start": 0.765,
+   "end": 6.941
+  },
+  {
+   "stage": "attribution",
+   "start": 6.941,
+   "end": 6.941
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 22.12,
+  "input_duration": 22.12,
+  "truncated": false,
+  "indicconformer_lang": "ur",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ur": 47,
+   "hi": 25,
+   "sd": 22,
+   "pa": 20
+  },
+  "asr_source": "whisper",
+  "whisper_lang": "hi",
+  "n_speakers": 3,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.0,
+    "end": 7.38,
+    "text": "इसे केमिकल का पीएच कहा जाता है, आप लाल गोभी के जूस को इस्तमाल करके एक संकेत तक बना सकते हैं"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 8.88,
+    "end": 13.22,
+    "text": "टेलेविजिन रिपोर्टों में प्लांट से निकलने वाला सफेद धूआ दिखाया गया है"
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 14.94,
+    "end": 21.16,
+    "text": "सबसे नज़दी की सिरे पर क्रिस्ट की मोटाई करेव 70 किलो मीटर है और सबसे दूर के सिरे पर यह 100 किलो मीटर है"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.96,
+    "end": 7.42
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 9.03,
+    "end": 13.33
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 15.07,
+    "end": 21.21
+   }
+  ],
+  "stats": {
+   "n_words": 57,
+   "n_orphan": 0,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.64,
+   "indicconformer": 0.12,
+   "whisper": 6.18,
+   "attribution": 0.0,
+   "total": 6.94
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:18:28Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.008
+    },
+    {
+     "stage": "diarization",
+     "start": 0.008,
+     "end": 0.648
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.648,
+     "end": 0.765
+    },
+    {
+     "stage": "asr_whisper_fallback",
+     "start": 0.765,
+     "end": 6.941
+    },
+    {
+     "stage": "attribution",
+     "start": 6.941,
+     "end": 6.941
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_hi_3spk"
+ }
+}

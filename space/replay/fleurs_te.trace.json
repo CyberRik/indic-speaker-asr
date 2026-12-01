@@ -1,0 +1,150 @@
+{
+ "sample": "fleurs_te",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:18:03Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.64,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.01
+  },
+  {
+   "stage": "diarization",
+   "start": 0.01,
+   "end": 0.91
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.91,
+   "end": 1.063
+  },
+  {
+   "stage": "attribution",
+   "start": 1.063,
+   "end": 1.063
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 29.28,
+  "input_duration": 29.28,
+  "truncated": false,
+  "indicconformer_lang": "te",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "te": 104,
+   "sa": 18,
+   "kn": 15,
+   "ne": 15
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 2,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.16,
+    "end": 6.22,
+    "text": "కొన్ని క్రియలు అబ్జెక్టుల మధ్య తేడాను గుర్తించడానికి ఇది ఒక ముఖ్యమైన మార్గం"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 6.94,
+    "end": 14.12,
+    "text": "కాల్షియం పొటాషియం వంటి మూలకాలను లోహాలుగా పరిగణిస్తారు వెండి బంగారం వంటి లోహాలు కూడా ఉన్నాయి"
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 14.68,
+    "end": 19.47,
+    "text": "ఆ విధంగా పెన్సిల్ బయటకు వచ్చినప్పుడు చాలా మందికి మంచి స్నేహితుడు"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 20.18,
+    "end": 29.04,
+    "text": "రెండు సమ్మేళనాలు ఒకదానితో ఒకటి చర్య జరిపి మూత్రపిండాల పనితీరును అడ్డగించే స్టికాలను ఏర్పరుస్తాయని విశ్వవిద్యాలయ పరిశోధకులు తెలిపారు"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.55,
+    "end": 5.97
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 7.52,
+    "end": 13.68
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 15.22,
+    "end": 19.37
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 20.85,
+    "end": 28.4
+   }
+  ],
+  "stats": {
+   "n_words": 45,
+   "n_orphan": 4,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.9,
+   "indicconformer": 0.15,
+   "attribution": 0.0,
+   "total": 1.06
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:18:03Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.01
+    },
+    {
+     "stage": "diarization",
+     "start": 0.01,
+     "end": 0.91
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.91,
+     "end": 1.063
+    },
+    {
+     "stage": "attribution",
+     "start": 1.063,
+     "end": 1.063
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_te"
+ }
+}

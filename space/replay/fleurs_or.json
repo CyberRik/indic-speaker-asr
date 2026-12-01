@@ -1,0 +1,150 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 40.44,
+ "input_duration": 40.44,
+ "truncated": false,
+ "indicconformer_lang": "or",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "or": 104,
+  "mr": 27,
+  "bn": 23,
+  "as": 22
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.16,
+   "end": 9.73,
+   "text": "ସୋର ପ୍ରତ୍ୟେକ ଏପିସୋଡ୍ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ପୁସ୍ତକର ଏକ ଥିମ୍ ଉପରେ ଧ୍ୟାନ ଦେବେ ଏବଂ ତା'ପରେ ଏକାଧିକ କାହାଣୀ ମାଧ୍ୟମରେ ସେହି ଥିମ୍କୁ ଅନ୍ୱେଷଣ କରାଯିବ"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 10.53,
+   "end": 19.87,
+   "text": "ତାଙ୍କର ଦୁଇ ଘଣ୍ଟାର ଭାଷଣରେ ସେ କହିଥିଲେ ଯେ ଆଜି ଆପଲ ତା'ର ଫୋନ୍କୁ ପୁଣି ଉଦ୍ଭାବନ କରିବାକୁ ଯାଉଛି ଆମେ ଆଜି ଇତିହାସ ରଚିବାକୁ ଯାଉଛୁ"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 21.46,
+   "end": 30.47,
+   "text": "ସେମାନଙ୍କର ଗୋଟିଏ ବକ୍ତବ୍ୟ ଅନୁସାରେ ଜାହାଜର କର୍ମଚାରୀମାନେ ନିରାପଦ ଭାବରେ ଜାହାଜ ବାହାର କରିବାର ସର୍ବୋତ୍କୃଷ୍ଟ ପ୍ରଣାଳୀ ନିର୍ଦ୍ଧାରଣ ନିମନ୍ତେ ପ୍ରଣାଳୀ ନିର୍ଦ୍ଧାରଣ ନିମନ୍ତେ"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 32.94,
+   "end": 39.64,
+   "text": "ଉଣେଇ ପଞ୍ଚାନବେରେ ସେ ପାଟିଜାନ୍ର ଇତିହାସରେ ଶ୍ରେଷ୍ଠ ଖେଳାଳି ଭାବରେ ମନୋନୀତ ହୋଇଥିଲେ"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.5,
+   "end": 4.84
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 5.36,
+   "end": 9.16
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 11.22,
+   "end": 15.25
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 15.64,
+   "end": 19.27
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 21.87,
+   "end": 28.65
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 28.92,
+   "end": 30.73
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 32.09,
+   "end": 32.14
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 32.14,
+   "end": 32.26
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 32.26,
+   "end": 32.28
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 33.58,
+   "end": 35.03
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 35.18,
+   "end": 39.25
+  }
+ ],
+ "stats": {
+  "n_words": 68,
+  "n_orphan": 6,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 1.3,
+  "indicconformer": 0.23,
+  "attribution": 0.0,
+  "total": 1.55
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:19:20Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.014
+   },
+   {
+    "stage": "diarization",
+    "start": 0.014,
+    "end": 1.319
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 1.319,
+    "end": 1.554
+   },
+   {
+    "stage": "attribution",
+    "start": 1.554,
+    "end": 1.554
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_or"
+}

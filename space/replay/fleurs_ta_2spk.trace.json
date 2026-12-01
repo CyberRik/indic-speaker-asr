@@ -1,0 +1,144 @@
+{
+ "sample": "fleurs_ta_2spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:43Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.35,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.009
+  },
+  {
+   "stage": "diarization",
+   "start": 0.009,
+   "end": 0.695
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.695,
+   "end": 0.814
+  },
+  {
+   "stage": "attribution",
+   "start": 0.814,
+   "end": 0.815
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 23.68,
+  "input_duration": 23.68,
+  "truncated": false,
+  "indicconformer_lang": "ta",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ta": 71,
+   "ml": 10,
+   "mni": 4,
+   "sd": 4
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 3,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 1.67,
+    "end": 7.18,
+    "text": "முக்கியமான மேடைகளில் இசை நிகழ்ச்சி முடிந்திருந்தாலும் விழாவின்"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 8.45,
+    "end": 16.03,
+    "text": "இது வேதியல் பீகச் என அழைக்கப்படுகிறது நீங்கள் சிவப்பு முட்டைகோ சற்றைப் பயன்படுத்தி ஒரு குறிகாட்டியை உருவாக்கலாம்"
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 16.43,
+    "end": 20.25,
+    "text": "சில பிரிவுகள் இரவு இசைப்பதை தொடரும்"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 1.97,
+    "end": 7.17
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 9.06,
+    "end": 15.34
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 16.48,
+    "end": 17.77
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 18.14,
+    "end": 20.33
+   }
+  ],
+  "stats": {
+   "n_words": 24,
+   "n_orphan": 1,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.69,
+   "indicconformer": 0.12,
+   "attribution": 0.0,
+   "total": 0.81
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:43Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.009
+    },
+    {
+     "stage": "diarization",
+     "start": 0.009,
+     "end": 0.695
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.695,
+     "end": 0.814
+    },
+    {
+     "stage": "attribution",
+     "start": 0.814,
+     "end": 0.815
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_ta_2spk"
+ }
+}

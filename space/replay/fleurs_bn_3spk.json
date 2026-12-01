@@ -1,0 +1,129 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 30.34,
+ "input_duration": 30.34,
+ "truncated": false,
+ "indicconformer_lang": "bn",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "bn": 61,
+  "as": 30,
+  "or": 28,
+  "ne": 15
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.16,
+   "end": 9.49,
+   "text": "জাতীয় হ্যারিকেন কেন্দ্রের বিজ্ঞানীরা ভবিষ্যৎবাণী করেছেন যে বুধবারের মধ্যে ড্যানিয়েল শক্তিশালী হ্যরিকেনে পরিণত হবে"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 10.85,
+   "end": 19.39,
+   "text": "বর্তমানে অনেক স্বামী আধুনিক ব্যবসায় কাজ করে স্বামী অঞ্চলের সাপটিতে পর্যটন একটি গুরুত্বপূর্ণ আয়ের উৎস"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 20.75,
+   "end": 29.64,
+   "text": "কারাগারে বন্দীদের অত্যাচারের খোঁজ পাওয়ার পরে কারাগারটি কুখ্যাত হয়েছিল এবং তারপরে মার্কিন বাহিনী দায়িত্ব গ্রহণ গ্রহণ করেছিল"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.3,
+   "end": 4.87
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 5.26,
+   "end": 9.08
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 11.35,
+   "end": 13.08
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 13.72,
+   "end": 13.9
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 14.0,
+   "end": 15.15
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 15.39,
+   "end": 18.69
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 21.26,
+   "end": 24.15
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 24.26,
+   "end": 29.34
+  }
+ ],
+ "stats": {
+  "n_words": 46,
+  "n_orphan": 2,
+  "n_overlap_words": 0,
+  "n_boundary_words": 3
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.93,
+  "indicconformer": 0.23,
+  "attribution": 0.0,
+  "total": 1.17
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:48Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.011
+   },
+   {
+    "stage": "diarization",
+    "start": 0.011,
+    "end": 0.94
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.94,
+    "end": 1.174
+   },
+   {
+    "stage": "attribution",
+    "start": 1.174,
+    "end": 1.174
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_bn_3spk"
+}

@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 20.08,
+ "input_duration": 20.08,
+ "truncated": false,
+ "indicconformer_lang": "mr",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "mr": 36,
+  "ne": 14,
+  "hi": 8,
+  "kok": 7
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 2,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.72,
+   "end": 4.86,
+   "text": "शेंजेन झोन असला तरी याब"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 7.17,
+   "end": 14.74,
+   "text": "पोलीस अधीक्षक चंद्रशेखर सोळंकी यांनी सांगितले की आरोपी चेहरा झाकून घेऊन कोर्टात हजर झाला"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 15.14,
+   "end": 18.96,
+   "text": "काही प्रमाणात एखाद्या देशासारखा कार्य करतो"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 1.03,
+   "end": 5.25
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 7.52,
+   "end": 14.58
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 15.07,
+   "end": 18.85
+  }
+ ],
+ "stats": {
+  "n_words": 25,
+  "n_orphan": 0,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.56,
+  "indicconformer": 0.1,
+  "attribution": 0.0,
+  "total": 0.67
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:38Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.007
+   },
+   {
+    "stage": "diarization",
+    "start": 0.007,
+    "end": 0.569
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.569,
+    "end": 0.67
+   },
+   {
+    "stage": "attribution",
+    "start": 0.67,
+    "end": 0.67
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_mr_2spk"
+}

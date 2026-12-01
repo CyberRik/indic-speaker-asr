@@ -1,0 +1,149 @@
+{
+ "sample": "fleurs_pa_3spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:38Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.73,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.01
+  },
+  {
+   "stage": "diarization",
+   "start": 0.01,
+   "end": 0.881
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.881,
+   "end": 1.036
+  },
+  {
+   "stage": "attribution",
+   "start": 1.036,
+   "end": 1.036
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 28.66,
+  "input_duration": 28.66,
+  "truncated": false,
+  "indicconformer_lang": "pa",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "pa": 51,
+   "hi": 30,
+   "ur": 27,
+   "sd": 19
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 2,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.32,
+    "end": 7.58,
+    "text": "ਇੱਕ ਆਬਾਦੀ ਕਿਸੇ ਦਿੱਤੇ ਗਏ ਭੂਗੋਲਿਕ ਖੇਤਰ ਵਿੱਚ ਵਿਸ਼ੇਸ਼ ਪ੍ਰਜਾਤੀ ਦੇ ਜੀਵਾਂ ਦਾ ਸੰਗ੍ਰਹਿ ਹੈ"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 9.1,
+    "end": 17.56,
+    "text": "ਧਰਤੀ 'ਤੇ ਡਿੱਗਣ ਵਾਲੇ ਤਕਰੀਬਨ ਚੌਵੀ ਹਜ਼ਾਰ ਗਿਆਤ ਉਲਕਾ ਪਿੰਡਾਂ ਵਿੱਚੋਂ ਕੇਵਲ ਚੌਂਤੀ ਨੂੰ ਮੂਲ ਰੂਪ ਵਿੱਚ ਮੰਗਲ ਤੋਂ ਆਇਆ ਮੰਨਿਆ ਗਿਆ ਹੈ"
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 18.68,
+    "end": 28.18,
+    "text": "ਉਤਪਾਦਾਂ ਦੀ ਲੋੜ ਮੁਤਾਬਕ ਖਰੀਦ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ ਪਰ ਜ਼ਿਆਦਾਤਰ ਦਾ ਪ੍ਰਦਰਸ਼ਨ 'ਤੇ ਬਹੁਤ ਘੱਟ ਜਾਂ ਕੋਈ ਅਸਲ ਪ੍ਰਭਾਵ ਨਹੀਂ ਹੋਵੇਗਾ"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.49,
+    "end": 1.55
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 2.34,
+    "end": 7.29
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 9.8,
+    "end": 16.77
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 19.12,
+    "end": 24.53
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 25.02,
+    "end": 28.06
+   }
+  ],
+  "stats": {
+   "n_words": 60,
+   "n_orphan": 6,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.87,
+   "indicconformer": 0.16,
+   "attribution": 0.0,
+   "total": 1.04
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:38Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.01
+    },
+    {
+     "stage": "diarization",
+     "start": 0.01,
+     "end": 0.881
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.881,
+     "end": 1.036
+    },
+    {
+     "stage": "attribution",
+     "start": 1.036,
+     "end": 1.036
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_pa_3spk"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "sample": "fleurs_or_2spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:19:25Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 4.27,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.007
+  },
+  {
+   "stage": "diarization",
+   "start": 0.007,
+   "end": 0.57
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.57,
+   "end": 0.685
+  },
+  {
+   "stage": "attribution",
+   "start": 0.685,
+   "end": 0.685
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 20.72,
+  "input_duration": 20.72,
+  "truncated": false,
+  "indicconformer_lang": "or",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "or": 31,
+   "mr": 12,
+   "gu": 8,
+   "hi": 8
+  },
+  "asr_source": "indicconformer",
+  "whisper_lang": null,
+  "n_speakers": 1,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.24,
+    "end": 14.98,
+    "text": "ଏବେବି ଏହାର ଉତ୍ପାଦନ ହେଉଛି କିନ୍ତୁ ଅଧିକ ମହତ୍୍ୱପୂର୍ଣ୍ଣ ଭାବରେ ଡିଜିଟାଲ କ୍ୟାମେରା ଇମେଜ୍ ସେନ୍ସର ଫର୍ମାଟଗୁଡ଼ିକ ଏହାର ୟୁଏସ୍ ନୌସେନା ମଧ୍ୟ ଘଟଣାର ତଦନ୍ତ କରୁଛନ୍ତି ବୋଲି ସେମାନେ କହିଛନ୍ତି"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 8.72,
+    "end": 9.33
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 9.75,
+    "end": 10.88
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 11.25,
+    "end": 13.43
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 13.73,
+    "end": 15.0
+   }
+  ],
+  "stats": {
+   "n_words": 23,
+   "n_orphan": 14,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.56,
+   "indicconformer": 0.11,
+   "attribution": 0.0,
+   "total": 0.69
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:19:25Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.007
+    },
+    {
+     "stage": "diarization",
+     "start": 0.007,
+     "end": 0.57
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.57,
+     "end": 0.685
+    },
+    {
+     "stage": "attribution",
+     "start": 0.685,
+     "end": 0.685
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_or_2spk"
+ }
+}

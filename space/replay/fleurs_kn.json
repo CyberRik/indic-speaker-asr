@@ -1,0 +1,125 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 34.26,
+ "input_duration": 34.26,
+ "truncated": false,
+ "indicconformer_lang": "kn",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "kn": 73,
+  "mr": 20,
+  "ml": 19,
+  "sa": 15
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.16,
+   "end": 6.78,
+   "text": "ಪ್ಯಾರಿಸ್ ಜನರು ಉದ್ರೇಕಕಾರಿ ಅಸಭ್ಯ ಮತ್ತು ಸೊಕ್ಕಿನಿಂದ ಕೂಡಿದವರು ಎಂಬ ಕುಖ್ಯಾತಿಯನ್ನು ಹೊಂದಿದ್ದಾರೆ"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.54,
+   "end": 16.68,
+   "text": "ಪಿರಮಿಡ್ ಧ್ವನಿ ಮತ್ತು ಬೆಳಕಿನ ಪ್ರದರ್ಶನವು ಈ ಭಾಗದ ಮಕ್ಕಳಿಗೆ ಅತ್ಯಂತ ಆಸಕ್ತಿದಾಯಕ ವಿಷಯವಾಗಿದೆ"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 17.39,
+   "end": 26.33,
+   "text": "ಆದರೂ ಪ್ರಾಧಿಕಾರಗಳಿಂದ ಸಲಹೆ ಪಡೆಯಿರಿ ಎಲ್ಲಾ ಚಿಹ್ನೆಗಳಿಗೆ ಬದ್ಧರಾಗಿ ಮತ್ತು ಸುರಕ್ಷತೆಯ ಎಚ್ಚರಿಕೆಗಳ ಬಗ್ಗೆ ಹೆಚ್ಚು ಗಮನ"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 26.41,
+   "end": 32.91,
+   "text": "ಹರಿಸಿ ಸಹ ಕುಸ್ತಿಪಟುಗಳು ಸಹ ಲೂನಾ ಅವರಿಗೆ ಗೌರವ ಸಲ್ಲಿಸಿದರು"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.03,
+   "end": 6.43
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.99,
+   "end": 16.6
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 17.7,
+   "end": 18.19
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 18.68,
+   "end": 24.03
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 24.55,
+   "end": 24.8
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 28.26,
+   "end": 32.7
+  }
+ ],
+ "stats": {
+  "n_words": 42,
+  "n_orphan": 5,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 1.09,
+  "indicconformer": 0.23,
+  "attribution": 0.0,
+  "total": 1.34
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:57Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.012
+   },
+   {
+    "stage": "diarization",
+    "start": 0.012,
+    "end": 1.102
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 1.102,
+    "end": 1.336
+   },
+   {
+    "stage": "attribution",
+    "start": 1.336,
+    "end": 1.336
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_kn"
+}

@@ -89,12 +89,38 @@
  },
  "timing_sec": {
   "load": 0.01,
-  "diarization": 1.02,
+  "diarization": 1.04,
   "indicconformer": 0.24,
   "attribution": 0.0,
-  "total": 1.27
+  "total": 1.29
  },
  "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:14Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.011
+   },
+   {
+    "stage": "diarization",
+    "start": 0.011,
+    "end": 1.048
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 1.049,
+    "end": 1.289
+   },
+   {
+    "stage": "attribution",
+    "start": 1.289,
+    "end": 1.289
+   }
+  ]
+ },
  "models": {
   "diarization": "pyannote/speaker-diarization-3.1",
   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",

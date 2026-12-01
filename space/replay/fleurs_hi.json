@@ -61,14 +61,45 @@
   "n_boundary_words": 0
  },
  "timing_sec": {
-  "load": 18.21,
-  "diarization": 1.42,
-  "indicconformer": 0.5,
-  "whisper": 6.38,
+  "load": 0.01,
+  "diarization": 0.88,
+  "indicconformer": 0.15,
+  "whisper": 6.07,
   "attribution": 0.0,
-  "total": 26.51
+  "total": 7.12
  },
  "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:20:23Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.011
+   },
+   {
+    "stage": "diarization",
+    "start": 0.011,
+    "end": 0.889
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.89,
+    "end": 1.044
+   },
+   {
+    "stage": "asr_whisper_fallback",
+    "start": 1.044,
+    "end": 7.116
+   },
+   {
+    "stage": "attribution",
+    "start": 7.116,
+    "end": 7.116
+   }
+  ]
+ },
  "models": {
   "diarization": "pyannote/speaker-diarization-3.1",
   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",

@@ -1,0 +1,114 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 19.84,
+ "input_duration": 19.84,
+ "truncated": false,
+ "indicconformer_lang": "gu",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "gu": 43,
+  "ne": 25,
+  "hi": 22,
+  "mr": 15
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 2,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.08,
+   "end": 5.98,
+   "text": "રદ કરવાની નીતિઓ બદલાય છે પરંતુ માર્ચના અંતથી મોટાભાગની કોરોના વાયરસ આધારિત રદ કરવાની નીતિઓ જુલાઈ"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 6.69,
+   "end": 13.86,
+   "text": "આ પોપડો નજીકની બાજુએ લગભગ સિત્તેર કિલોમીટર જાડો અને દૂરની બાજુએ સો કિલોમીટર જાડો છે"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 14.34,
+   "end": 19.44,
+   "text": "બે હજાર વીસ સુધી લંબાતી નથી જ્યારે ઓલિમ્પિક્સ સુનિશ્ચિત કરવામાં આવી હતી"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.23,
+   "end": 5.9
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 6.81,
+   "end": 9.04
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 9.16,
+   "end": 11.93
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 12.15,
+   "end": 13.65
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 15.0,
+   "end": 19.13
+  }
+ ],
+ "stats": {
+  "n_words": 43,
+  "n_orphan": 5,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.52,
+  "indicconformer": 0.1,
+  "attribution": 0.0,
+  "total": 0.63
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:52Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.007
+   },
+   {
+    "stage": "diarization",
+    "start": 0.007,
+    "end": 0.526
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.526,
+    "end": 0.628
+   },
+   {
+    "stage": "attribution",
+    "start": 0.628,
+    "end": 0.628
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_gu_2spk"
+}

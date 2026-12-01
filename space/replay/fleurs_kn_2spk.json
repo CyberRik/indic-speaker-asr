@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 20.5,
+ "input_duration": 20.5,
+ "truncated": false,
+ "indicconformer_lang": "kn",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "kn": 55,
+  "sa": 11,
+  "te": 9,
+  "mr": 6
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 1.04,
+   "end": 7.02,
+   "text": "ಆದರೆ ನಾಯಕನ ವಿಕೆಟ್ ಕಳೆದುಕೊಂಡ ನಂತರ ಭಾರತ ಏಳು ವಿಕೆಟ್ ಕಳೆದುಕೊಂಡು"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.14,
+   "end": 15.16,
+   "text": "ಜನರು ಸಂದೇಶಗಳನ್ನು ಬರೆಯಲು ಕಂಪ್ಯೂಟರ್ಗಳನ್ನು ಬಳಸುವುದರಿಂದ ಪೆನ್ಸಿಲ್ ಕೆತ್ತುವ ಸಾಧನವನ್ನು ಬಳಕೆ ಮಾಡುತ್ತಿಲ್ಲ"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 15.95,
+   "end": 19.94,
+   "text": "ಕೇವಲ ಮೂವತ್ತಾರು ರನ್ಗಳಿಗೆ ತನ್ನ ಇನ್ನಿಂಗ್ಸ್ ಮುಗಿಸಿತು"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 1.28,
+   "end": 7.02
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.38,
+   "end": 14.97
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 16.2,
+   "end": 19.67
+  }
+ ],
+ "stats": {
+  "n_words": 25,
+  "n_orphan": 0,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.56,
+  "indicconformer": 0.11,
+  "attribution": 0.0,
+  "total": 0.68
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:19:02Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.008
+   },
+   {
+    "stage": "diarization",
+    "start": 0.008,
+    "end": 0.569
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.569,
+    "end": 0.682
+   },
+   {
+    "stage": "attribution",
+    "start": 0.682,
+    "end": 0.682
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_kn_2spk"
+}

@@ -1,0 +1,150 @@
+{
+ "sample": "fleurs_hi_2spk",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:18:18Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 9.52,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.008
+  },
+  {
+   "stage": "diarization",
+   "start": 0.008,
+   "end": 0.566
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.566,
+   "end": 0.68
+  },
+  {
+   "stage": "asr_whisper_fallback",
+   "start": 0.68,
+   "end": 6.155
+  },
+  {
+   "stage": "attribution",
+   "start": 6.155,
+   "end": 6.155
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 20.74,
+  "input_duration": 20.74,
+  "truncated": false,
+  "indicconformer_lang": "ur",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ur": 39,
+   "hi": 33,
+   "sd": 13,
+   "ne": 12
+  },
+  "asr_source": "whisper",
+  "whisper_lang": "hi",
+  "n_speakers": 2,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.0,
+    "end": 4.98,
+    "text": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सला ले सकते हैं"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 6.0,
+    "end": 13.96,
+    "text": "कुछ अनुवों में अर्थ केंद्रक होता है जिसका मतलब यहां कि उनमें थोड़े या बिना किसी जटके से तूटने की प्रवत्ती होती है"
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 15.28,
+    "end": 19.6,
+    "text": "हलाकि उनकी सला उनके नागरिकों को ध्यान में रखकर दी जाती है"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.52,
+    "end": 5.06
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 6.49,
+    "end": 14.09
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 15.51,
+    "end": 19.71
+   }
+  ],
+  "stats": {
+   "n_words": 49,
+   "n_orphan": 0,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.56,
+   "indicconformer": 0.11,
+   "whisper": 5.48,
+   "attribution": 0.0,
+   "total": 6.15
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:18:18Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.008
+    },
+    {
+     "stage": "diarization",
+     "start": 0.008,
+     "end": 0.566
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.566,
+     "end": 0.68
+    },
+    {
+     "stage": "asr_whisper_fallback",
+     "start": 0.68,
+     "end": 6.155
+    },
+    {
+     "stage": "attribution",
+     "start": 6.155,
+     "end": 6.155
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_hi_2spk"
+ }
+}

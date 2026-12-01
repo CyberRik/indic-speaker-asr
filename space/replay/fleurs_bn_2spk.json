@@ -1,0 +1,119 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 21.1,
+ "input_duration": 21.1,
+ "truncated": false,
+ "indicconformer_lang": "bn",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "bn": 45,
+  "or": 13,
+  "ne": 10,
+  "mr": 7
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 2,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.08,
+   "end": 5.12,
+   "text": "একই মাইলের কম থেকে শুরু করে বেশি দ্রুত যা কিনা একদিনের পাড়ি দেওয়া"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 5.2,
+   "end": 15.35,
+   "text": "যায়থ সাথ যুক্ত তাই রাশিয়ার মধ্য দিয়ে ক্যাসপিয়ান সাগর থেকে আসা এখনও সম্ভব"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 15.9,
+   "end": 20.86,
+   "text": "ততটুক পর্যন্ত দৈনিক পদবর্জনের ভ্রমণের অন্তর্ভুক্ত"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.03,
+   "end": 5.28
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 6.66,
+   "end": 7.47
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.05,
+   "end": 10.07
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 10.41,
+   "end": 11.98
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 12.35,
+   "end": 15.17
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 16.33,
+   "end": 20.75
+  }
+ ],
+ "stats": {
+  "n_words": 32,
+  "n_orphan": 0,
+  "n_overlap_words": 0,
+  "n_boundary_words": 1
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.61,
+  "indicconformer": 0.11,
+  "attribution": 0.0,
+  "total": 0.73
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:18:43Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.008
+   },
+   {
+    "stage": "diarization",
+    "start": 0.008,
+    "end": 0.619
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.619,
+    "end": 0.734
+   },
+   {
+    "stage": "attribution",
+    "start": 0.734,
+    "end": 0.734
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_bn_2spk"
+}

@@ -1,0 +1,149 @@
+{
+ "sample": "fleurs_hi",
+ "space": "Rik0411/indic-speaker-asr",
+ "recorded_utc": "2026-12-01T19:20:23Z",
+ "hardware": "Tesla T4",
+ "request": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "client_round_trip_sec": 10.79,
+ "stages": [
+  {
+   "stage": "load",
+   "start": 0.0,
+   "end": 0.011
+  },
+  {
+   "stage": "diarization",
+   "start": 0.011,
+   "end": 0.889
+  },
+  {
+   "stage": "asr_indicconformer",
+   "start": 0.89,
+   "end": 1.044
+  },
+  {
+   "stage": "asr_whisper_fallback",
+   "start": 1.044,
+   "end": 7.116
+  },
+  {
+   "stage": "attribution",
+   "start": 7.116,
+   "end": 7.116
+  }
+ ],
+ "granularity": "stage: each stage's output is available when that stage ends",
+ "output": {
+  "settings": {
+   "language": "auto",
+   "num_speakers": "auto",
+   "max_sec": 180.0
+  },
+  "duration": 29.88,
+  "input_duration": 29.88,
+  "truncated": false,
+  "indicconformer_lang": "ur",
+  "indicconformer_lang_forced": false,
+  "indicconformer_lang_frames": {
+   "ur": 59,
+   "hi": 42,
+   "ne": 27,
+   "sa": 19
+  },
+  "asr_source": "whisper",
+  "whisper_lang": "hi",
+  "n_speakers": 3,
+  "turns": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.0,
+    "end": 22.62,
+    "text": "कुछ अनुवों में अस्त्र केंद्रक होता है जिसका मतलब यहां कि उन में थोड़े या बिना किसी जटके से तूटने की प्रवत्ती होती है इसे केमिकल का पीएच कहा जाता है आप लाल गोभी के जूस को इस्तमाल करके एक संकेतक बना सकते हैं"
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 23.72,
+    "end": 29.18,
+    "text": "केलसियम और पोटेसियम जैसे तत्वों को दातू माना जाता है बेशक चांदी और सोने जैसी दातू एबी है"
+   }
+  ],
+  "diarization": [
+   {
+    "speaker": "Speaker 1",
+    "start": 0.74,
+    "end": 8.33
+   },
+   {
+    "speaker": "Speaker 3",
+    "start": 9.95,
+    "end": 14.24
+   },
+   {
+    "speaker": "Speaker 1",
+    "start": 16.16,
+    "end": 22.64
+   },
+   {
+    "speaker": "Speaker 2",
+    "start": 23.89,
+    "end": 29.33
+   }
+  ],
+  "stats": {
+   "n_words": 62,
+   "n_orphan": 0,
+   "n_overlap_words": 0,
+   "n_boundary_words": 0
+  },
+  "timing_sec": {
+   "load": 0.01,
+   "diarization": 0.88,
+   "indicconformer": 0.15,
+   "whisper": 6.07,
+   "attribution": 0.0,
+   "total": 7.12
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "trace": {
+   "started_utc": "2026-12-01T19:20:23Z",
+   "stages": [
+    {
+     "stage": "load",
+     "start": 0.0,
+     "end": 0.011
+    },
+    {
+     "stage": "diarization",
+     "start": 0.011,
+     "end": 0.889
+    },
+    {
+     "stage": "asr_indicconformer",
+     "start": 0.89,
+     "end": 1.044
+    },
+    {
+     "stage": "asr_whisper_fallback",
+     "start": 1.044,
+     "end": 7.116
+    },
+    {
+     "stage": "attribution",
+     "start": 7.116,
+     "end": 7.116
+    }
+   ]
+  },
+  "models": {
+   "diarization": "pyannote/speaker-diarization-3.1",
+   "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+   "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+  },
+  "sample": "fleurs_hi"
+ }
+}

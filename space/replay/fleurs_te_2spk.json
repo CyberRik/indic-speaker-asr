@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 19.72,
+ "input_duration": 19.72,
+ "truncated": false,
+ "indicconformer_lang": "te",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "te": 59,
+  "kn": 14,
+  "ml": 9,
+  "mr": 9
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 2,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.24,
+   "end": 7.42,
+   "text": "ఆదివారం అర్ధరాత్రి అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్ పత్రికా కార్యదర్శి ద్వారా విడుదల చేసిన ఒక ప్రకటనలో"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.06,
+   "end": 14.13,
+   "text": "కొన్ని క్రియలు అబ్జెక్టుల మధ్య తేడాను గుర్తించడానికి ఇది ఒక ముఖ్యమైన మార్గం"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 14.69,
+   "end": 18.92,
+   "text": "అమెరికా దళాలు సిరియా నుంచి వైదొలుగుతున్నట్లు ప్రకటించారు"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.59,
+   "end": 7.2
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.5,
+   "end": 13.97
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 15.2,
+   "end": 18.49
+  }
+ ],
+ "stats": {
+  "n_words": 29,
+  "n_orphan": 1,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 0.53,
+  "indicconformer": 0.1,
+  "attribution": 0.0,
+  "total": 0.63
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "trace": {
+  "started_utc": "2026-12-01T19:19:52Z",
+  "stages": [
+   {
+    "stage": "load",
+    "start": 0.0,
+    "end": 0.007
+   },
+   {
+    "stage": "diarization",
+    "start": 0.007,
+    "end": 0.534
+   },
+   {
+    "stage": "asr_indicconformer",
+    "start": 0.534,
+    "end": 0.633
+   },
+   {
+    "stage": "attribution",
+    "start": 0.633,
+    "end": 0.633
+   }
+  ]
+ },
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_te_2spk"
+}
