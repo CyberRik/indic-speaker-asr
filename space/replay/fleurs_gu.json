@@ -1,0 +1,104 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 32.28,
+ "input_duration": 32.28,
+ "truncated": false,
+ "indicconformer_lang": "gu",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "gu": 59,
+  "hi": 36,
+  "ne": 29,
+  "kok": 19
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.16,
+   "end": 8.86,
+   "text": "આ પોપડો નજીકની બાજુએ લગભગ સિત્તેર કિલોમીટર જાડો અને દૂરની બાજુએ સો કિલોમીમી"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.94,
+   "end": 17.47,
+   "text": "ઓગસ્ટ ઓગણીસો ચાલીસના રોજ સાથીદળોએ ફ્રાન્સના દક્ષિણ ભાગ ઉપર હુમલો કર્યો હતો આક્રમણને ઓપરેશન ડ્રેગન તરીકે ઓળખવામાં આવ્યું હતું"
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 18.59,
+   "end": 25.13,
+   "text": "વનસ્પતિઓ ફોટોસિન્થેસિસ દ્વારા સૂર્યમાંથી પોતાનો ખોરાક બનાવે છે તે છાંયડો પણ આપે છે"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 26.09,
+   "end": 31.88,
+   "text": "લોકો હવે કમ્પ્યુટર સ્ક્રીન પર મેસેજ લખે મેસેજ લખે છે ક્યારેય શાર્પનરની નજીક આવવાની નથી"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.39,
+   "end": 2.55
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 2.7,
+   "end": 5.45
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 5.65,
+   "end": 7.19
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 9.01,
+   "end": 13.72
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 13.97,
+   "end": 17.09
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 19.44,
+   "end": 24.9
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 26.93,
+   "end": 31.49
+  }
+ ],
+ "stats": {
+  "n_words": 60,
+  "n_orphan": 7,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 1.02,
+  "indicconformer": 0.24,
+  "attribution": 0.0,
+  "total": 1.27
+ },
+ "device": "cuda",
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_gu"
+}

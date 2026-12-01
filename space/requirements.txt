@@ -1,0 +1,9 @@
+# Live mode (GPU). Replay mode imports none of the model packages.
+torch==2.8.0
+torchaudio==2.8.0
+torchcodec==0.7.0
+pyannote.audio==4.0.7
+onnxruntime-gpu==1.20.2
+faster-whisper==1.2.0
+librosa==0.11.0
+soundfile

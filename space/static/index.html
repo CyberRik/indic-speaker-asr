@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Indic Speaker ASR</title>
+<style>
+:root { --bg:#ffffff; --fg:#1f2937; --dim:#6b7280; --card:#f9fafb; --line:#e5e7eb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --fg:#e5e7eb; --dim:#9ca3af; --card:#171a21; --line:#2a2f3a; } }
+body { background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; margin:0; }
+main { max-width:880px; margin:0 auto; padding:24px 16px; }
+.dim { color:var(--dim); font-size:.9em; font-weight:normal; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:18px 0; }
+.card h2 { margin:0 0 8px; font-size:1.2em; }
+audio { width:100%; }
+.turn { border-left:4px solid; padding-left:10px; margin:10px 0; }
+.meta { font-size:.85em; color:var(--dim); }
+.text { font-size:1.1em; }
+table { border-collapse:collapse; font-size:.9em; display:block; overflow-x:auto; }
+td, th { border:1px solid var(--line); padding:4px 8px; }
+a { color:#2563eb; }
+</style></head><body><main>
+<h1>Indic speaker-attributed ASR</h1>
+<p><b>Who said what, in multi-speaker Indic audio.</b> These outputs were produced by the live GPU
+version of this demo (pyannote 3.1 + IndicConformer-600M with a Whisper large-v3 language-ID
+fallback) on the bundled samples and saved verbatim. The live models are not running now; the
+code is at <a href="https://github.com/CyberRik/indic-speaker-asr">github.com/CyberRik/indic-speaker-asr</a>.</p>
+
+<section class=card>
+ <h2>Hindi <span class=dim>30 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_hi.flac"></audio>
+ <p class=dim>3 speakers found by pyannote 3.1 &middot; words from Whisper large-v3 (language-ID fallback)
+ &middot; 26.5 s on cuda<br>Constructed turn boundaries: 0.0-9.1 s, 9.6-14.7 s, 15.2-23.4 s, 23.9-29.9 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:00.0 - 00:22.6</div><div class=text>कुछ अनुवों में अस्त्र केंद्रक होता है जिसका मतलब यहां कि उन में थोड़े या बिना किसी जटके से तूटने की प्रवत्ती होती है इसे केमिकल का पीएच कहा जाता है आप लाल गोभी के जूस को इस्तमाल करके एक संकेतक बना सकते हैं</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:23.7 - 00:29.2</div><div class=text>केलसियम और पोटेसियम जैसे तत्वों को दातू माना जाता है बेशक चांदी और सोने जैसी दातू एबी है</div></div>
+</section>
+<section class=card>
+ <h2>Bengali <span class=dim>39 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_bn.flac"></audio>
+ <p class=dim>4 speakers found by pyannote 3.1 &middot; words from IndicConformer-600M, bn block
+ &middot; 2.1 s on cuda<br>Constructed turn boundaries: 0.0-9.9 s, 10.4-18.8 s, 19.3-29.4 s, 29.9-39.4 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:04.8 - 00:09.5</div><div class=text>া সা আা এখন সম্ভব</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:10.3 - 00:17.8</div><div class=text>এই অঞ্চলটি প্রচুর পরিমাণ বিভিন্ন প্রজাতির প্রাণী ও পাখিদের আবাসস্থানও বটে</div></div><div class=turn style="border-color:#059669"><div class=meta><b style="color:#059669">Speaker 3</b> 00:19.1 - 00:28.8</div><div class=text>জাতীয় হাইরিকেন কেন্দ্রের বিজ্ঞানীরা ভবিষ্যৎবাণী করেছেন যে বুধবারের মধ্যে ড্যানিয়েল শক্তিশালী হ্যরিকেনে পরিণত হবে</div></div><div class=turn style="border-color:#d97706"><div class=meta><b style="color:#d97706">Speaker 4</b> 00:30.1 - 00:38.9</div><div class=text>ভ্রমণ বিষয়ক লেখালেখির ব্যবসা শুরু করার সবচেয়ে সহজ উপায় হল একটি প্রতিষ্ঠিত ভ্রমণ ব্লগ ওয়েবসাইটে আপনার দক্ষতা বাড়ানো</div></div>
+</section>
+<section class=card>
+ <h2>Tamil <span class=dim>33 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_ta.flac"></audio>
+ <p class=dim>4 speakers found by pyannote 3.1 &middot; words from IndicConformer-600M, ta block
+ &middot; 1.3 s on cuda<br>Constructed turn boundaries: 0.0-7.8 s, 8.3-17.1 s, 17.6-24.6 s, 25.1-32.9 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:00.4 - 00:08.0</div><div class=text>இது வேதியல் பீகச் என அழைக்கப்படுகிறது நீங்கள் சிவப்பு முட்டை கோோஸ் சற்றைப் பயன்படுத்தி ஒரு குறாட்டியை உருவாக்கலாம்</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:08.5 - 00:16.7</div><div class=text>இதன் விளைவாக இரண்டு மீன் வகைகள் அழிந்துவிட்டன மேலும் அஹம்பேக்சப் உட்பட மற்ற இரண்டு அழியும் நிலையில் உள்ளன</div></div><div class=turn style="border-color:#059669"><div class=meta><b style="color:#059669">Speaker 3</b> 00:17.4 - 00:24.2</div><div class=text>ரோம் நகரில் பல இடங்களில் ஏராளமான பெரிய தொலைக்காட்சி தேறைகள் அமைக்கப்பட்டு மக்கள் இந்த விழாவைக் காண முடிந்தது</div></div><div class=turn style="border-color:#d97706"><div class=meta><b style="color:#d97706">Speaker 4</b> 00:25.0 - 00:32.6</div><div class=text>பிரமிட் ஒலி மற்றும் ஒலி நிகழ்ச்சியிகள் ஆகியவை இந்த பகுதியில் பகுதியில் குழந்தைகளுக்கு மிக சுவாரஸ்யமான விஷயங்களில் ஒன்றாகும்</div></div>
+</section>
+<section class=card>
+ <h2>Telugu <span class=dim>29 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_te.flac"></audio>
+ <p class=dim>2 speakers found by pyannote 3.1 &middot; words from IndicConformer-600M, te block
+ &middot; 1.1 s on cuda<br>Constructed turn boundaries: 0.0-6.7 s, 7.2-14.3 s, 14.8-20.2 s, 20.7-29.3 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:00.2 - 00:06.2</div><div class=text>కొన్ని క్రియలు అబ్జెక్టుల మధ్య తేడాను గుర్తించడానికి ఇది ఒక ముఖ్యమైన మార్గం</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:06.9 - 00:14.1</div><div class=text>కాల్షియం పొటాషియం వంటి మూలకాలను లోహాలుగా పరిగణిస్తారు వెండి బంగారం వంటి లోహాలు కూడా ఉన్నాయి</div></div><div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:14.7 - 00:19.5</div><div class=text>ఆ విధంగా పెన్సిల్ బయటకు వచ్చినప్పుడు చాలా మందికి మంచి స్నేహితుడు</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:20.2 - 00:29.0</div><div class=text>రెండు సమ్మేళనాలు ఒకదానితో ఒకటి చర్య జరిపి మూత్రపిండాల పనితీరును అడ్డగించే స్టికాలను ఏర్పరుస్తాయని విశ్వవిద్యాలయ పరిశోధకులు తెలిపారు</div></div>
+</section>
+<section class=card>
+ <h2>Marathi <span class=dim>38 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_mr.flac"></audio>
+ <p class=dim>3 speakers found by pyannote 3.1 &middot; words from IndicConformer-600M, mr block
+ &middot; 1.5 s on cuda<br>Constructed turn boundaries: 0.0-8.2 s, 8.7-17.8 s, 18.3-27.9 s, 28.4-38.3 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:00.8 - 00:08.6</div><div class=text>पोलीस अधीक्षक चंद्रशेखर सोळंकी यांनी सांगितले की आरोपी चेहरा झाकून घेऊन कोर्टात हजर झाला</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:11.3 - 00:14.5</div><div class=text>बाळासाठी दत्तक घेण्याची योजना ब</div></div><div class=turn style="border-color:#059669"><div class=meta><b style="color:#059669">Speaker 3</b> 00:18.6 - 00:26.7</div><div class=text>स्प्रिंग बॉक्ससाठी पाने पा सामान्यांच्या पराभवाची मालिका समाप्त केली</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:28.4 - 00:37.0</div><div class=text>ह हा अखेरचा निरोप असणार आहे हे एक भाग संपवणे आणि दुसरा नवीन एक उघडणे आहे</div></div>
+</section>
+<section class=card>
+ <h2>Gujarati <span class=dim>32 s, 4 readers</span></h2>
+ <audio controls preload=none src="samples/fleurs_gu.flac"></audio>
+ <p class=dim>3 speakers found by pyannote 3.1 &middot; words from IndicConformer-600M, gu block
+ &middot; 1.3 s on cuda<br>Constructed turn boundaries: 0.0-7.8 s, 8.3-18.0 s, 18.5-25.7 s, 26.2-32.3 s</p>
+ <div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:00.2 - 00:08.9</div><div class=text>આ પોપડો નજીકની બાજુએ લગભગ સિત્તેર કિલોમીટર જાડો અને દૂરની બાજુએ સો કિલોમીમી</div></div><div class=turn style="border-color:#dc2626"><div class=meta><b style="color:#dc2626">Speaker 2</b> 00:08.9 - 00:17.5</div><div class=text>ઓગસ્ટ ઓગણીસો ચાલીસના રોજ સાથીદળોએ ફ્રાન્સના દક્ષિણ ભાગ ઉપર હુમલો કર્યો હતો આક્રમણને ઓપરેશન ડ્રેગન તરીકે ઓળખવામાં આવ્યું હતું</div></div><div class=turn style="border-color:#2563eb"><div class=meta><b style="color:#2563eb">Speaker 1</b> 00:18.6 - 00:25.1</div><div class=text>વનસ્પતિઓ ફોટોસિન્થેસિસ દ્વારા સૂર્યમાંથી પોતાનો ખોરાક બનાવે છે તે છાંયડો પણ આપે છે</div></div><div class=turn style="border-color:#059669"><div class=meta><b style="color:#059669">Speaker 3</b> 00:26.1 - 00:31.9</div><div class=text>લોકો હવે કમ્પ્યુટર સ્ક્રીન પર મેસેજ લખે મેસેજ લખે છે ક્યારેય શાર્પનરની નજીક આવવાની નથી</div></div>
+</section>
+<section><h3>How it works</h3>
+<p class=step>1. <b>Diarization</b> - <code>pyannote/speaker-diarization-3.1</code> finds who speaks when.</p>
+<p class=step>2. <b>ASR, once per recording</b> - AI4Bharat <b>IndicConformer-600M</b> (ONNX, CTC head). Its CTC head is a <i>multi-softmax</i>: each language has its own 256-token block, so the recording is first assigned one language by a frame vote and then decoded inside that block only. A naive argmax over all blocks spells words in several scripts at once.</p>
+<p class=step>3. <b>Language-ID fallback</b> - if the vote lands outside the nine served scripts (Hindi and Marathi, Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Tamil, Telugu: in the benchmark it chose Urdu or Nepali on 13 of 99 recordings), the words come from <b>Whisper large-v3</b> instead.</p>
+<p class=step>4. <b>Attribution</b> - every word goes to the diarizer turn it overlaps most; consecutive words of one speaker form a turn.</p>
+<p>Choosing a language pins step 2 to that language (step 3 then never triggers); <i>Auto-detect</i> is the setting that was benchmarked.</p>
+<h3>Results (12.26 h of YouTube conversation, 99 recordings, 9 scripts, 2-8 speakers)</h3>
+<table><tr><th>System (x pyannote 3.1)</th><th>WER</th><th>cpWER</th><th>WDER</th><th>DER</th></tr><tr><td>IndicConformer, naive decode</td><td>93.66</td><td>94.15</td><td>18.54</td><td>27.34</td></tr><tr><td>IndicConformer, language-locked</td><td>78.82</td><td>79.67</td><td>20.12</td><td>27.34</td></tr><tr><td><b>+ language-ID fallback to Whisper (this demo)</b></td><td><b>71.71</b></td><td><b>72.96</b></td><td><b>9.32</b></td><td>27.34</td></tr><tr><td>Whisper large-v3</td><td>85.70</td><td>86.67</td><td>21.27</td><td>27.34</td></tr></table>
+<p>Strict scoring: DER at collar 0 with overlapped speech scored. The fallback improved cpWER on the corpus with 0 of 99 recordings worse. Spontaneous conversational Indic speech is hard: expect many word errors, especially on noisy or code-mixed audio.</p>
+<p><b>Samples</b> are four read sentences by four different FLEURS readers (alternating male/female), joined with 0.5 s gaps - clean read speech, so easier than the benchmark. Source: <a href="https://huggingface.co/datasets/google/fleurs">Google FLEURS</a>, CC BY 4.0.</p>
+<p>Code, write-up and full results: <a href="https://github.com/CyberRik/indic-speaker-asr">github.com/CyberRik/indic-speaker-asr</a></p></section>
+</main></body></html>

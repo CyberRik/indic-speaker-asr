@@ -1,0 +1,94 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 32.88,
+ "input_duration": 32.88,
+ "truncated": false,
+ "indicconformer_lang": "ta",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "ta": 154,
+  "ml": 23,
+  "kn": 10,
+  "ne": 8
+ },
+ "asr_source": "indicconformer",
+ "whisper_lang": null,
+ "n_speakers": 4,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.4,
+   "end": 7.98,
+   "text": "இது வேதியல் பீகச் என அழைக்கப்படுகிறது நீங்கள் சிவப்பு முட்டை கோோஸ் சற்றைப் பயன்படுத்தி ஒரு குறாட்டியை உருவாக்கலாம்"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.54,
+   "end": 16.68,
+   "text": "இதன் விளைவாக இரண்டு மீன் வகைகள் அழிந்துவிட்டன மேலும் அஹம்பேக்சப் உட்பட மற்ற இரண்டு அழியும் நிலையில் உள்ளன"
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 17.39,
+   "end": 24.18,
+   "text": "ரோம் நகரில் பல இடங்களில் ஏராளமான பெரிய தொலைக்காட்சி தேறைகள் அமைக்கப்பட்டு மக்கள் இந்த விழாவைக் காண முடிந்தது"
+  },
+  {
+   "speaker": "Speaker 4",
+   "start": 24.97,
+   "end": 32.64,
+   "text": "பிரமிட் ஒலி மற்றும் ஒலி நிகழ்ச்சியிகள் ஆகியவை இந்த பகுதியில் பகுதியில் குழந்தைகளுக்கு மிக சுவாரஸ்யமான விஷயங்களில் ஒன்றாகும்"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.96,
+   "end": 7.24
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 8.82,
+   "end": 12.6
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 12.92,
+   "end": 16.57
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 18.04,
+   "end": 23.99
+  },
+  {
+   "speaker": "Speaker 4",
+   "start": 25.75,
+   "end": 32.57
+  }
+ ],
+ "stats": {
+  "n_words": 56,
+  "n_orphan": 2,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 0.01,
+  "diarization": 1.03,
+  "indicconformer": 0.24,
+  "attribution": 0.0,
+  "total": 1.28
+ },
+ "device": "cuda",
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_ta"
+}

@@ -1,5 +1,10 @@
 # Indic Speaker-Attributed ASR
 
+[![Live demo on Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-Spaces-yellow)](https://huggingface.co/spaces/Rik0411/indic-speaker-asr)
+
+**Live demo:** [huggingface.co/spaces/Rik0411/indic-speaker-asr](https://huggingface.co/spaces/Rik0411/indic-speaker-asr)
+— upload Indic audio, get a speaker-labelled transcript (best configuration below; source in [`space/`](space/)).
+
 **Who said what, in multi-speaker Indic audio.** A pipeline that diarizes long
 conversational recordings, transcribes them, and assigns every word to a speaker —
 evaluated end to end on 12.26 h of labelled YouTube audio across 9 Indic scripts

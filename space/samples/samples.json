@@ -1,0 +1,248 @@
+{
+ "fleurs_hi": {
+  "file": "fleurs_hi.flac",
+  "lang": "hi",
+  "fleurs_config": "hi_in",
+  "split": "test",
+  "duration": 29.88,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 9.12,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10011266027513218401.wav",
+    "fleurs_sentence_id": "1766"
+   },
+   {
+    "start": 9.62,
+    "end": 14.72,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "10027305580492162464.wav",
+    "fleurs_sentence_id": "1778"
+   },
+   {
+    "start": 15.22,
+    "end": 23.44,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "10135688561274120767.wav",
+    "fleurs_sentence_id": "1792"
+   },
+   {
+    "start": 23.94,
+    "end": 29.88,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "10761312360331088376.wav",
+    "fleurs_sentence_id": "2006"
+   }
+  ]
+ },
+ "fleurs_bn": {
+  "file": "fleurs_bn.flac",
+  "lang": "bn",
+  "fleurs_config": "bn_in",
+  "split": "train",
+  "duration": 39.36,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 9.9,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10121297932460518965.wav",
+    "fleurs_sentence_id": "948"
+   },
+   {
+    "start": 10.4,
+    "end": 18.8,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "10126743980755463858.wav",
+    "fleurs_sentence_id": "1044"
+   },
+   {
+    "start": 19.3,
+    "end": 29.44,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "1024213349274040115.wav",
+    "fleurs_sentence_id": "326"
+   },
+   {
+    "start": 29.94,
+    "end": 39.36,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "10261137078739785693.wav",
+    "fleurs_sentence_id": "941"
+   }
+  ]
+ },
+ "fleurs_ta": {
+  "file": "fleurs_ta.flac",
+  "lang": "ta",
+  "fleurs_config": "ta_in",
+  "split": "test",
+  "duration": 32.88,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 7.8,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10015420708072669120.wav",
+    "fleurs_sentence_id": "1792"
+   },
+   {
+    "start": 8.3,
+    "end": 17.12,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "10278812186982315493.wav",
+    "fleurs_sentence_id": "1752"
+   },
+   {
+    "start": 17.62,
+    "end": 24.64,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "10296046279567274586.wav",
+    "fleurs_sentence_id": "1917"
+   },
+   {
+    "start": 25.14,
+    "end": 32.88,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "10406373928837348332.wav",
+    "fleurs_sentence_id": "1740"
+   }
+  ]
+ },
+ "fleurs_te": {
+  "file": "fleurs_te.flac",
+  "lang": "te",
+  "fleurs_config": "te_in",
+  "split": "test",
+  "duration": 29.28,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 6.72,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10085601229183142282.wav",
+    "fleurs_sentence_id": "1908"
+   },
+   {
+    "start": 7.22,
+    "end": 14.3,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "1018616296093099687.wav",
+    "fleurs_sentence_id": "2006"
+   },
+   {
+    "start": 14.8,
+    "end": 20.2,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "10217994866191966871.wav",
+    "fleurs_sentence_id": "1880"
+   },
+   {
+    "start": 20.7,
+    "end": 29.28,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "11183151184555863988.wav",
+    "fleurs_sentence_id": "1696"
+   }
+  ]
+ },
+ "fleurs_mr": {
+  "file": "fleurs_mr.flac",
+  "lang": "mr",
+  "fleurs_config": "mr_in",
+  "split": "test",
+  "duration": 38.28,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 8.16,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10029086309791186826.wav",
+    "fleurs_sentence_id": "1669"
+   },
+   {
+    "start": 8.66,
+    "end": 17.78,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "10536798844947131239.wav",
+    "fleurs_sentence_id": "1941"
+   },
+   {
+    "start": 18.28,
+    "end": 27.88,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "10554109505322419743.wav",
+    "fleurs_sentence_id": "1978"
+   },
+   {
+    "start": 28.38,
+    "end": 38.28,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "11011022716697322769.wav",
+    "fleurs_sentence_id": "1906"
+   }
+  ]
+ },
+ "fleurs_gu": {
+  "file": "fleurs_gu.flac",
+  "lang": "gu",
+  "fleurs_config": "gu_in",
+  "split": "test",
+  "duration": 32.28,
+  "turns": [
+   {
+    "start": 0.0,
+    "end": 7.8,
+    "reader": "R1",
+    "gender": "male",
+    "fleurs_file": "10051332836083130420.wav",
+    "fleurs_sentence_id": "1827"
+   },
+   {
+    "start": 8.3,
+    "end": 18.02,
+    "reader": "R2",
+    "gender": "female",
+    "fleurs_file": "1032621302836202874.wav",
+    "fleurs_sentence_id": "1705"
+   },
+   {
+    "start": 18.52,
+    "end": 25.72,
+    "reader": "R3",
+    "gender": "male",
+    "fleurs_file": "10339251064901868725.wav",
+    "fleurs_sentence_id": "1746"
+   },
+   {
+    "start": 26.22,
+    "end": 32.28,
+    "reader": "R4",
+    "gender": "female",
+    "fleurs_file": "10544612530429252918.wav",
+    "fleurs_sentence_id": "1820"
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "settings": {
+  "language": "auto",
+  "num_speakers": "auto",
+  "max_sec": 180.0
+ },
+ "duration": 29.88,
+ "input_duration": 29.88,
+ "truncated": false,
+ "indicconformer_lang": "ur",
+ "indicconformer_lang_forced": false,
+ "indicconformer_lang_frames": {
+  "ur": 59,
+  "hi": 42,
+  "ne": 27,
+  "sa": 19
+ },
+ "asr_source": "whisper",
+ "whisper_lang": "hi",
+ "n_speakers": 3,
+ "turns": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.0,
+   "end": 22.62,
+   "text": "कुछ अनुवों में अस्त्र केंद्रक होता है जिसका मतलब यहां कि उन में थोड़े या बिना किसी जटके से तूटने की प्रवत्ती होती है इसे केमिकल का पीएच कहा जाता है आप लाल गोभी के जूस को इस्तमाल करके एक संकेतक बना सकते हैं"
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 23.72,
+   "end": 29.18,
+   "text": "केलसियम और पोटेसियम जैसे तत्वों को दातू माना जाता है बेशक चांदी और सोने जैसी दातू एबी है"
+  }
+ ],
+ "diarization": [
+  {
+   "speaker": "Speaker 1",
+   "start": 0.74,
+   "end": 8.33
+  },
+  {
+   "speaker": "Speaker 3",
+   "start": 9.95,
+   "end": 14.24
+  },
+  {
+   "speaker": "Speaker 1",
+   "start": 16.16,
+   "end": 22.64
+  },
+  {
+   "speaker": "Speaker 2",
+   "start": 23.89,
+   "end": 29.33
+  }
+ ],
+ "stats": {
+  "n_words": 62,
+  "n_orphan": 0,
+  "n_overlap_words": 0,
+  "n_boundary_words": 0
+ },
+ "timing_sec": {
+  "load": 18.21,
+  "diarization": 1.42,
+  "indicconformer": 0.5,
+  "whisper": 6.38,
+  "attribution": 0.0,
+  "total": 26.51
+ },
+ "device": "cuda",
+ "models": {
+  "diarization": "pyannote/speaker-diarization-3.1",
+  "asr": "ai4bharat/indic-conformer-600m-multilingual (CTC, language-locked)",
+  "fallback": "faster-whisper large-v3 (greedy, temperature 0)"
+ },
+ "sample": "fleurs_hi"
+}
